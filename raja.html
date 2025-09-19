@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Raja Realestate — Trusted Land Partners</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#b58845; /* warm gold */
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--dark);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+    }
+    header{
+      border-bottom:1px solid #eef0f2;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter: blur(6px);
+    }
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:56px;height:56px;object-fit:contain;border-radius:8px}
+    .brand h1{font-size:18px;margin:0;font-weight:700;letter-spacing:0.4px}
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{color:var(--dark);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(181,136,69,0.12)}
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 480px;
+      gap:40px;
+      align-items:center;
+      padding:56px 0;
+    }
+    .hero-left h2{font-size:34px;margin:0 0 12px;font-weight:800;line-height:1.05}
+    .hero-left p.lead{color:var(--muted);margin:0 0 22px;font-size:16px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700;border:1px solid transparent}
+    .btn-primary{background:var(--dark);color:white}
+    .btn-outline{background:transparent;color:var(--dark);border:1px solid #e6e9ee}
+    /* Card list */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .card{padding:18px;border-radius:12px;border:1px solid #f1f3f6;background:#fff;box-shadow:0 6px 20px rgba(12,18,24,0.03)}
+    .card h4{margin:0 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    /* Right column preview */
+    .hero-right{background:linear-gradient(180deg,#fbf7f2,#fff);padding:20px;border-radius:12px;border:1px solid #f0e9e0}
+    .hero-right img{width:100%;border-radius:8px;object-fit:cover;height:260px}
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{flex:1;padding:10px 12px;border-radius:8px;background:white;text-align:center}
+    .stat h3{margin:0;font-size:20px}
+    .stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* Sections */
+    section{padding:44px 0;border-top:1px solid #fafafa}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .section-head h3{margin:0;font-size:20px}
+    .founder{display:flex;gap:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbfb);align-items:center;border:1px solid #f1f2f4}
+    .founder-img{width:92px;height:92px;border-radius:10px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+    .founder p{margin:0;color:var(--muted)}
+    .founder .meta{font-weight:700;margin-top:8px}
+
+    /* Why choose us list */
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .why-item{padding:18px;border-radius:10px;border:1px solid #f1f3f6;background:#fff}
+    .why-item h4{margin:0 0 6px}
+    .why-item p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Projects / sample properties */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{border-radius:12px;overflow:hidden;border:1px solid #eef2f5;background:white}
+    .project img{width:100%;height:180px;object-fit:cover;display:block}
+    .project .body{padding:12px}
+    .project h4{margin:0 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Footer / contact */
+    footer{background:#0b1220;color:#e6e9ef;padding:36px 0;margin-top:28px}
+    .footer-grid{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:start}
+    .contact-card{background:linear-gradient(180deg,#0f1724,#0b1220);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .contact-card h4{margin:0 0 8px;color:white}
+    .contact-card p{color:#cbd5e1;margin:0 0 6px}
+    .socials{display:flex;gap:8px;margin-top:8px}
+    .small{font-size:13px;color:#9aa6bd}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      nav ul{display:none}
+      .topbar{padding:12px 0}
+      .services-grid{grid-template-columns:1fr}
+      .why-grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+    }
+
+    /* tiny utilities */
+    .muted{color:var(--muted)}
+    .mb-8{margin-bottom:8px}
+    .mt-12{margin-top:12px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          
+          <img src="raja-logo.jpg" alt="Raja Realestate logo" />
+          <div>
+            <h1>Raja Realestate</h1>
+            <div class="small muted">Trusted partner in land & development</div>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#founder">Founder</a></li>
+            <li><a href="#contact" class="cta">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <h2 id="hero-heading">Buy, Sell or Develop Land — We Guide Every Step</h2>
+        <p class="lead">
+          Raja Realestate partners with intelligent investors and landowners to create lasting value. We combine local market expertise with personalized service to help you make confident, high-impact decisions.
+        </p>
+
+        <div class="btns">
+          <a href="#contact" class="btn btn-primary">Enquire Now</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+
+        <div class="services-grid" style="margin-top:22px">
+          <div class="card">
+            <h4>Buy Land</h4>
+            <p>Prime properties at competitive prices—selected to match your vision, location preference, and budget.</p>
+          </div>
+          <div class="card">
+            <h4>Sell Land</h4>
+            <p>Receive expert guidance to maximize property value through strategic marketing and negotiation.</p>
+          </div>
+          <div class="card">
+            <h4>Development Services</h4>
+            <p>End-to-end support from concept and approvals to construction and handover—delivered with precision.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-hidden="false">
+        <!-- Replace with a quality image of a development / property -->
+        <img src="furthur-company.jpg" alt="Property preview" />
+        <div class="stats">
+          <div class="stat">
+            <h3>Client-first</h3>
+            <p class="muted">Personalized solutions</p>
+          </div>
+          <div class="stat">
+            <h3>Trusted</h3>
+            <p class="muted">Transparent processes</p>
+          </div>
+          <div class="stat">
+            <h3>Experienced</h3>
+            <p class="muted">Local market experts</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Services section -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="section-head">
+        <h3 id="services-heading">Our Services</h3>
+        <div class="muted">Tailored solutions for every client</div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="why-grid">
+          <div class="why-item">
+            <h4>Buy Land</h4>
+            <p>Explore carefully selected land parcels located for growth and stability. Our team evaluates each opportunity for potential, compliance and return.</p>
+          </div>
+
+          <div class="why-item">
+            <h4>Sell Land</h4>
+            <p>Leverage our market network and valuation expertise to obtain top value for your property with a transparent, secure process.</p>
+          </div>
+
+          <div class="why-item">
+            <h4>Development Services</h4>
+            <p>Comprehensive development services from feasibility and approvals to construction oversight and project delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects preview -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h3 id="projects-heading">Featured Projects &amp; Partnerships</h3>
+        <div class="muted">Showcasing our development partners and representative projects</div>
+      </div>
+
+      <div class="projects mt-12">
+        <div class="project">
+          <img src="adani-inspire.jpg" alt="Sample project 1" />
+          <div class="body">
+            <h4>ADANI INSPIRE</h4>
+            <p class="muted"></p>
+          </div>
+        </div>
+
+        <div class="project">
+          <img src="adani-9pbr.jpg" alt="Sample project 2" />
+          <div class="body">
+            <h4>ADANI 9 PBR</h4>
+            <p class="muted"></p>
+          </div>
+        </div>
+
+        <div class="project">
+          <img src="kamdhenu-crown.jpg"alt="simple project3" /> 
+            <h4>
+                KAMDHENU CROWN
+            </h4>
+            <p class="muted"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Founder message -->
+<section id="founder" aria-labelledby="founder-heading">
+  <div class="section-head">
+    <h3 id="founder-heading">Founder’s Message</h3>
+    <div class="muted">A note from Raja Yaswanth Yeddala</div>
+  </div>
+
+  <div class="founder mt-12">
+    <div class="founder-photo" aria-hidden="true">
+      <img src="founder-photo.jpg" 
+           alt="Portrait of Raja Yaswanth Yeddala" 
+           style="width:150px; height:250px; object-fit:cover; border-radius:15px;" />
+    </div>
+    <div>
+      <p>
+        At <strong>Raja Realestate</strong>, we believe that intelligence and vision matter more than size.
+        Every client—whether an individual investor or a growing business—brings unique value, and it is this
+        diversity that shapes our success.
+      </p>
+
+      <p class="mt-12 muted">
+        We understand that real estate is not just about properties; it is about trust, opportunity and
+        building futures. Even the smallest, well-considered investment can become the foundation for something
+        greater. We are committed to guiding you with integrity, professionalism, and personalised support at every stage.
+      </p>
+
+      <div class="meta">
+        With gratitude, <br />
+        <strong>Raja Yaswanth Yeddala</strong><br />
+        <em>Founder &amp; CEO, Raja Realestate</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Why choose us / values -->
+    <section aria-labelledby="why-heading">
+      <div class="section-head">
+        <h3 id="why-heading">Why Choose Raja Realestate?</h3>
+        <div class="muted">Principles that guide our work</div>
+      </div>
+
+      <div class="mt-12">
+        <div class="why-grid">
+          <div class="why-item">
+            <h4>Experienced Professionals</h4>
+            <p>Our team brings local market knowledge and hands-on execution experience to every assignment.</p>
+          </div>
+          <div class="why-item">
+            <h4>Transparent &amp; Trusted Process</h4>
+            <p>We maintain clear communication, ethical practices, and documented workflows to protect your interests.</p>
+          </div>
+          <div class="why-item">
+            <h4>Customized Solutions</h4>
+            <p>From single plots to larger developments, our approach is tailored to meet each client’s unique goals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:white;margin:0 0 8px">Raja Realestate</h3>
+          <p class="small">Your trusted partner in land acquisition, sales, and development.</p>
+
+          <div style="margin-top:16px">
+            <strong style="color:#e6e9ef">Contact</strong>
+            <p class="muted" style="margin:6px 0 0">Phone: <a href="tel:+918143592505" style="color:#fff;text-decoration:none">+91 81435 92505</a></p>
+            <p class="muted" style="margin:6px 0 0">Representative: Raja Reddy</p>
+          </div>
+
+          <div style="margin-top:16px">
+            <strong style="color:#e6e9ef">Office</strong>
+            <p class="muted" style="margin:6px 0 0">Registered Office — (Address: 9/72, Sector 26, CBD Belapur City: Navi Mumbai District: Thane State: Maharashtra Postal Code: 400614 Country: India)</p>
+          </div>
+
+          <div style="margin-top:18px" class="small muted">© <span id="year"></span> Raja Realestate. All rights reserved.</div>
+        </div>
+
+        <div>
+          <div class="contact-card">
+            <h4>Get in touch</h4>
+            <p class="muted">Fill the form and our team will contact you within 24–48 hours.</p>
+
+            <form id="contactForm" style="margin-top:12px" onsubmit="handleContact(event)">
+              <div style="display:flex;gap:8px;margin-bottom:8px">
+                <input type="text" id="name" placeholder="Your name" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6e9ee">
+                <input type="tel" id="phone" placeholder="Phone" required style="width:130px;padding:10px;border-radius:8px;border:1px solid #e6e9ee">
+              </div>
+              <input type="email" id="email" placeholder="Email (optional)" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;margin-bottom:8px">
+              <textarea id="message" rows="4" placeholder="How can we help?" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;margin-bottom:10px"></textarea>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn btn-primary" type="submit" style="flex:1">Send Enquiry</button>
+                <a class="btn btn-outline" href="tel:+918143592505" style="color: white;">Call Now</a>
+
+              </div>
+              <div id="formMsg" class="small muted" style="margin-top:8px;display:none"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small helpers
+  <!-- ================= Founder Message Section ================= -->
+
+<section id="founder" aria-labelledby="founder-heading">
+  <div class="section-head">
+    <h3 id="founder-heading">Founder’s Message</h3>
+    <div class="muted">A note from Raja Yaswanth Yeddala</div>
+  </div>
+
+  <div class="founder mt-12">
+    <div class="founder-photo" aria-hidden="true">
+      <img src="founder-photo.jpg" 
+           alt="Portrait of Raja Yaswanth Yeddala" 
+           style="width:150px; height:150px; object-fit:cover;" />
+    </div>
+    <div>
+      <p>
+        At <strong>Raja Realestate</strong>, we believe that intelligence and vision matter more than size.
+        Every client—whether an individual investor or a growing business—brings unique value, and it is this
+        diversity that shapes our success.
+      </p>
+
+      <p class="mt-12 muted">
+        We understand that real estate is not just about properties; it is about trust, opportunity and
+        building futures. Even the smallest, well-considered investment can become the foundation for something
+        greater. We are committed to guiding you with integrity, professionalism, and personalised support at every stage.
+      </p>
+
+      <div class="meta">
+        With gratitude, <br />
+        <strong>Raja Yaswanth Yeddala</strong><br />
+        <em>Founder &amp; CEO, Raja Realestate</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  </script>
+</body>
+</html>
